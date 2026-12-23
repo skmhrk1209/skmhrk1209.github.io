@@ -479,17 +479,9 @@ $$
 
 and so we can finally compute the normal. All that is left is to shade with it.
 
-### Quaternion Julia Set
-
-<div class="viewer" data-dimension="3" data-fractal="julia"></div>
-
-### Quaternion Mandelbrot Set
-
-<div class="viewer" data-dimension="3" data-fractal="mandelbrot"></div>
-
 ## Mandelbulb
 
-As it turns out, the Mandelbulb at the top of this post seems to be a geometric reinterpretation, made because the Mandelbrot set extended to four dimensions with quaternions, as above, does not look very interesting. Indeed, the Julia set looks intriguing, but the Mandelbrot set is a bit dull, maybe because of its symmetry.
+As it turns out, the Mandelbulb at the top of this post seems to be a geometric reinterpretation, made because the Mandelbrot set extended to four dimensions with quaternions, as above, does not look very interesting. Indeed, as you can see in the demos below, the Julia set looks intriguing, but the Mandelbrot set is a bit dull, maybe because of its symmetry.
 
 So finally, let us extend the Mandelbrot set to the Mandelbulb. Look again at the process of the Mandelbrot set.
 
@@ -574,7 +566,15 @@ $p = 9$
 
 ## Path Tracing and its Approximation
 
-For this post, I implemented a simple path tracer and an approximation of it for real time. The path tracer uses Lambert + height-correlated Smith GGX[^heitz2014] as the BRDF, and simply does importance sampling with a distribution proportional to the BRDF and the cosine. The real-time approximation replaces Monte Carlo integration with things like the split-sum[^karis2013] pre-integration and occlusion by cone tracing[^wright2015]. This post has already become too long, so, also for my own understanding, I would like to write another post on the real-time approximation: which computation in path tracing is approximated, in what way, and on what grounds. You can switch between the two in the WebGL demo below. In path tracing, the Monte Carlo samples are averaged only while the camera is still.
+For this post, I implemented a simple path tracer and an approximation of it for real time. The path tracer uses Lambert + height-correlated Smith GGX[^heitz2014] as the BRDF, and simply does importance sampling with a distribution proportional to the BRDF and the cosine. The real-time approximation replaces Monte Carlo integration with things like the split-sum[^karis2013] pre-integration and occlusion by cone tracing[^wright2015]. This post has already become too long, so, also for my own understanding, I would like to write another post on the real-time approximation: which computation in path tracing is approximated, in what way, and on what grounds. You can switch between the two in the WebGL demos below. In path tracing, the Monte Carlo samples are averaged only while the camera is still.
+
+### Quaternion Julia Set
+
+<div class="viewer" data-dimension="3" data-fractal="julia"></div>
+
+### Quaternion Mandelbrot Set
+
+<div class="viewer" data-dimension="3" data-fractal="mandelbrot"></div>
 
 ### Mandelbulb
 

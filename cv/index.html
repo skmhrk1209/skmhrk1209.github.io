@@ -1,959 +1,229 @@
 <!doctype html>
 <html>
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <style type="text/css">
-            html {
-                overflow-x: initial !important;
-            }
-        </style>
-        <style type="text/css" id="style-base">
-            :root {
-                --bg-color: #ffffff;
-                --text-color: #333333;
-                --select-text-bg-color: #b5d6fc;
-                --select-text-font-color: auto;
-                --monospace: "Lucida Console", Consolas, "Courier", monospace;
-                --title-bar-height: 20px;
-            }
-            .mac-os-11 {
-                --title-bar-height: 28px;
-            }
-            html {
-                font-size: 14px;
-                background-color: var(--bg-color);
-                color: var(--text-color);
-                font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif;
-                -webkit-font-smoothing: antialiased;
-            }
-            h1,
-            h2,
-            h3,
-            h4,
-            h5 {
-                white-space: pre-wrap;
-            }
-            body {
-                margin: 0px;
-                padding: 0px;
-                height: auto;
-                inset: 0px;
-                font-size: 1rem;
-                line-height: 1.428571;
-                overflow-x: hidden;
-                background: inherit;
-            }
-            iframe {
-                margin: auto;
-            }
-            .md-url,
-            a.url {
-                word-break: break-all;
-            }
-            a:active,
-            a:hover {
-                outline: 0px;
-            }
-            .in-text-selection,
-            ::selection {
-                text-shadow: none;
-                background: var(--select-text-bg-color);
-                color: var(--select-text-font-color);
-            }
-            #write {
-                margin: 0px auto;
-                height: auto;
-                width: inherit;
-                word-break: normal;
-                overflow-wrap: break-word;
-                position: relative;
-                white-space: normal;
-                overflow-x: visible;
-                padding-top: 36px;
-            }
-            #write.first-line-indent p {
-                text-indent: 2em;
-            }
-            #write.first-line-indent li p,
-            #write.first-line-indent p *,
-            #write.first-line-indent svg * {
-                text-indent: 0px;
-            }
-            #write.first-line-indent li {
-                margin-left: 2em;
-            }
-            .for-image #write {
-                padding-left: 8px;
-                padding-right: 8px;
-            }
-            body.typora-export {
-                padding-left: 30px;
-                padding-right: 30px;
-            }
-            .typora-export .footnote-line,
-            .typora-export li,
-            .typora-export p {
-                white-space: pre-wrap;
-            }
-            .typora-export .task-list-item input {
-                pointer-events: none;
-            }
-            @media screen and (max-width: 500px) {
-                body.typora-export {
-                    padding-left: 0px;
-                    padding-right: 0px;
-                }
-                #write {
-                    padding-left: 20px;
-                    padding-right: 20px;
-                }
-            }
-            #write li > figure:last-child {
-                margin-bottom: 0.5rem;
-            }
-            #write ol,
-            #write ul {
-                position: relative;
-            }
-            img {
-                max-width: 100%;
-                vertical-align: middle;
-                image-orientation: from-image;
-            }
-            img:not([height]) {
-                height: auto;
-            }
-            button,
-            input,
-            select,
-            textarea {
-                color: inherit;
-                font-style: inherit;
-                font-variant-caps: inherit;
-                font-weight: inherit;
-                font-width: inherit;
-                font-size: inherit;
-                line-height: inherit;
-                font-family: inherit;
-                font-size-adjust: inherit;
-                font-kerning: inherit;
-                font-variant-alternates: inherit;
-                font-variant-ligatures: inherit;
-                font-variant-numeric: inherit;
-                font-variant-east-asian: inherit;
-                font-variant-position: inherit;
-                font-variant-emoji: inherit;
-                font-feature-settings: inherit;
-                font-optical-sizing: inherit;
-                font-variation-settings: inherit;
-            }
-            input[type="checkbox"],
-            input[type="radio"] {
-                line-height: normal;
-                padding: 0px;
-            }
-            *,
-            ::after,
-            ::before {
-                box-sizing: border-box;
-            }
-            svg sub,
-            svg sup {
-                position: static;
-            }
-            .nodeLabel p {
-                padding-right: 2px;
-                padding-left: 2px;
-            }
-            .typora-export .nodeLabel p {
-                padding-right: 0px;
-                padding-left: 0px;
-            }
-            foreignObject {
-                overflow: visible;
-            }
-            p {
-                line-height: inherit;
-            }
-            h1,
-            h2,
-            h3,
-            h4,
-            h5,
-            h6 {
-                break-after: avoid-page;
-                break-inside: avoid;
-                orphans: 4;
-            }
-            p {
-                orphans: 4;
-            }
-            li p {
-                orphans: 1;
-            }
-            h1 {
-                font-size: 2rem;
-            }
-            h2 {
-                font-size: 1.8rem;
-            }
-            h3 {
-                font-size: 1.6rem;
-            }
-            h4 {
-                font-size: 1.4rem;
-            }
-            h5 {
-                font-size: 1.2rem;
-            }
-            h6 {
-                font-size: 1rem;
-            }
-            .md-math-block,
-            .md-rawblock,
-            h1,
-            h2,
-            h3,
-            h4,
-            h5,
-            h6,
-            p {
-                margin-top: 1rem;
-                margin-bottom: 1rem;
-            }
-            .hidden {
-                display: none;
-            }
-            .md-blockmeta {
-                color: rgb(204, 204, 204);
-                font-weight: 700;
-                font-style: italic;
-            }
-            a {
-                cursor: pointer;
-            }
-            sup.md-footnote {
-                padding: 2px 4px;
-                background-color: rgba(238, 238, 238, 0.7);
-                color: rgb(85, 85, 85);
-                border-radius: 4px;
-                cursor: pointer;
-            }
-            sup.md-footnote a,
-            sup.md-footnote a:hover {
-                color: inherit;
-                text-transform: inherit;
-                text-decoration: inherit;
-            }
-            #write input[type="checkbox"] {
-                cursor: pointer;
-                width: inherit;
-                height: inherit;
-            }
-            figure {
-                overflow-x: auto;
-                margin: 1.2em 0px;
-                max-width: calc(100% + 16px);
-                padding: 0px;
-            }
-            figure > table {
-                margin: 0px;
-            }
-            thead,
-            tr {
-                break-inside: avoid;
-                break-after: auto;
-            }
-            thead {
-                display: table-header-group;
-            }
-            table {
-                border-collapse: collapse;
-                border-spacing: 0px;
-                width: 100%;
-                overflow: auto;
-                break-inside: auto;
-                text-align: left;
-            }
-            table.md-table td {
-                min-width: 32px;
-            }
-            .CodeMirror-gutters {
-                border-right-width: 0px;
-                border-right-style: none;
-                border-right-color: currentcolor;
-                background-color: inherit;
-            }
-            .CodeMirror-linenumber {
-                -webkit-user-select: none;
-            }
-            .CodeMirror {
-                text-align: left;
-            }
-            .CodeMirror-placeholder {
-                opacity: 0.3;
-            }
-            .CodeMirror pre {
-                padding: 0px 4px;
-            }
-            .CodeMirror-lines {
-                padding: 0px;
-            }
-            div.hr:focus {
-                cursor: none;
-            }
-            #write pre {
-                white-space: pre-wrap;
-            }
-            #write.fences-no-line-wrapping pre {
-                white-space: pre;
-            }
-            #write pre.ty-contain-cm {
-                white-space: normal;
-            }
-            .CodeMirror-gutters {
-                margin-right: 4px;
-            }
-            .md-fences {
-                font-size: 0.9rem;
-                position: relative;
-                display: block;
-                break-inside: avoid;
-                text-align: left;
-                overflow: visible;
-                white-space: pre;
-                background: inherit;
-            }
-            .md-fences-adv-panel {
-                width: 100%;
-                margin-top: 10px;
-                text-align: center;
-                padding-top: 0px;
-                padding-bottom: 8px;
-                overflow-x: auto;
-            }
-            #write .md-fences.mock-cm {
-                white-space: pre-wrap;
-            }
-            .md-fences.md-fences-with-lineno {
-                padding-left: 0px;
-            }
-            #write.fences-no-line-wrapping .md-fences.mock-cm {
-                white-space: pre;
-                overflow-x: auto;
-            }
-            .md-fences.mock-cm.md-fences-with-lineno {
-                padding-left: 8px;
-            }
-            .CodeMirror-line,
-            twitterwidget {
-                break-inside: avoid;
-            }
-            svg {
-                break-inside: avoid;
-            }
-            .footnotes {
-                opacity: 0.8;
-                font-size: 0.9rem;
-                margin-top: 1em;
-                margin-bottom: 1em;
-            }
-            .footnotes + .footnotes {
-                margin-top: 0px;
-            }
-            .md-reset {
-                margin: 0px;
-                padding: 0px;
-                border: 0px;
-                outline: 0px;
-                vertical-align: top;
-                background: 0px 0px;
-                text-decoration: none;
-                text-shadow: none;
-                float: none;
-                position: static;
-                width: auto;
-                height: auto;
-                white-space: nowrap;
-                cursor: inherit;
-                line-height: normal;
-                font-weight: 400;
-                text-align: left;
-                box-sizing: content-box;
-                direction: ltr;
-            }
-            li div {
-                padding-top: 0px;
-            }
-            blockquote {
-                margin: 1rem 0px;
-            }
-            li .mathjax-block,
-            li p {
-                margin: 0.5rem 0px;
-            }
-            li blockquote {
-                margin: 1rem 0px;
-            }
-            li {
-                margin: 0px;
-                position: relative;
-            }
-            blockquote > :last-child {
-                margin-bottom: 0px;
-            }
-            blockquote > :first-child,
-            li > :first-child {
-                margin-top: 0px;
-            }
-            .footnotes-area {
-                color: rgb(136, 136, 136);
-                margin-top: 0.714rem;
-                padding-bottom: 0.143rem;
-                white-space: normal;
-            }
-            #write .footnote-line {
-                white-space: pre-wrap;
-            }
-            @media print {
-                body,
-                html {
-                    border: 1px solid transparent;
-                    height: 99%;
-                    break-after: avoid;
-                    break-before: avoid;
-                    font-variant-ligatures: no-common-ligatures;
-                }
-                #write {
-                    margin-top: 0px;
-                    border-color: transparent !important;
-                    padding-top: 0px !important;
-                    padding-bottom: 0px !important;
-                }
-                .typora-export * {
-                    print-color-adjust: exact;
-                }
-                .typora-export #write {
-                    break-after: avoid;
-                }
-                .typora-export #write::after {
-                    height: 0px;
-                }
-                .is-mac table {
-                    break-inside: avoid;
-                }
-                #write > p:nth-child(1) {
-                    margin-top: 0px;
-                }
-                .typora-export-show-outline .typora-export-sidebar {
-                    display: none;
-                }
-                figure {
-                    overflow-x: visible;
-                }
-            }
-            .footnote-line {
-                margin-top: 0.714em;
-                font-size: 0.7em;
-            }
-            a img,
-            img a {
-                cursor: pointer;
-            }
-            pre.md-meta-block {
-                font-size: 0.8rem;
-                min-height: 0.8rem;
-                white-space: pre-wrap;
-                background: rgb(204, 204, 204);
-                display: block;
-                overflow-x: hidden;
-            }
-            p > .md-image:only-child:not(.md-img-error) img,
-            p > img:only-child {
-                display: block;
-                margin: auto;
-            }
-            #write.first-line-indent p > .md-image:only-child:not(.md-img-error) img {
-                left: -2em;
-                position: relative;
-            }
-            p > .md-image:only-child {
-                display: inline-block;
-                width: 100%;
-            }
-            #write .MathJax_Display {
-                margin: 0.8em 0px 0px;
-            }
-            .md-math-block {
-                width: 100%;
-            }
-            .md-math-block:not(:empty)::after {
-                display: none;
-            }
-            .MathJax_ref {
-                fill: currentcolor;
-            }
-            [contenteditable="true"]:active,
-            [contenteditable="true"]:focus,
-            [contenteditable="false"]:active,
-            [contenteditable="false"]:focus {
-                outline: 0px;
-                box-shadow: none;
-            }
-            .md-task-list-item {
-                position: relative;
-                list-style-type: none;
-            }
-            .task-list-item.md-task-list-item {
-                padding-left: 0px;
-            }
-            .md-task-list-item > input {
-                position: absolute;
-                top: 0px;
-                left: 0px;
-                margin-left: -1.2em;
-                margin-top: calc(1em - 10px);
-                border: medium;
-            }
-            .math {
-                font-size: 1rem;
-            }
-            .md-toc {
-                min-height: 3.58rem;
-                position: relative;
-                font-size: 0.9rem;
-                border-radius: 10px;
-            }
-            .md-toc-content {
-                position: relative;
-                margin-left: 0px;
-            }
-            .md-toc-content::after,
-            .md-toc::after {
-                display: none;
-            }
-            .md-toc-item {
-                display: block;
-                color: rgb(65, 131, 196);
-            }
-            .md-toc-item a {
-                text-decoration: none;
-            }
-            .md-toc-inner:hover {
-                text-decoration: underline;
-            }
-            .md-toc-inner {
-                display: inline-block;
-                cursor: pointer;
-            }
-            .md-toc-h1 .md-toc-inner {
-                margin-left: 0px;
-                font-weight: 700;
-            }
-            .md-toc-h2 .md-toc-inner {
-                margin-left: 2em;
-            }
-            .md-toc-h3 .md-toc-inner {
-                margin-left: 4em;
-            }
-            .md-toc-h4 .md-toc-inner {
-                margin-left: 6em;
-            }
-            .md-toc-h5 .md-toc-inner {
-                margin-left: 8em;
-            }
-            .md-toc-h6 .md-toc-inner {
-                margin-left: 10em;
-            }
-            @media screen and (max-width: 48em) {
-                .md-toc-h3 .md-toc-inner {
-                    margin-left: 3.5em;
-                }
-                .md-toc-h4 .md-toc-inner {
-                    margin-left: 5em;
-                }
-                .md-toc-h5 .md-toc-inner {
-                    margin-left: 6.5em;
-                }
-                .md-toc-h6 .md-toc-inner {
-                    margin-left: 8em;
-                }
-            }
-            a.md-toc-inner {
-                font-size: inherit;
-                font-style: inherit;
-                font-weight: inherit;
-                line-height: inherit;
-            }
-            .footnote-line a:not(.reversefootnote) {
-                color: inherit;
-            }
-            .reversefootnote {
-                font-family: ui-monospace, sans-serif;
-            }
-            .md-attr {
-                display: none;
-            }
-            .md-fn-count::after {
-                content: ".";
-            }
-            code,
-            pre,
-            samp,
-            tt {
-                font-family: var(--monospace);
-            }
-            kbd {
-                margin: 0px 0.1em;
-                padding: 0.1em 0.6em;
-                font-size: 0.8em;
-                color: rgb(36, 39, 41);
-                background: rgb(255, 255, 255);
-                border: 1px solid rgb(173, 179, 185);
-                border-radius: 3px;
-                box-shadow:
-                    rgba(12, 13, 14, 0.2) 0px 1px 0px,
-                    rgb(255, 255, 255) 0px 0px 0px 2px inset;
-                white-space: nowrap;
-                vertical-align: middle;
-            }
-            .md-comment {
-                color: rgb(162, 127, 3);
-                opacity: 0.6;
-                font-family: var(--monospace);
-            }
-            code {
-                text-align: left;
-                vertical-align: initial;
-            }
-            a.md-print-anchor {
-                white-space: pre !important;
-                border-width: medium !important;
-                border-style: none !important;
-                border-color: currentcolor !important;
-                display: inline-block !important;
-                position: absolute !important;
-                width: 1px !important;
-                right: 0px !important;
-                outline: 0px !important;
-                background: 0px 0px !important;
-                text-decoration: initial !important;
-                text-shadow: initial !important;
-            }
-            .os-windows.monocolor-emoji .md-emoji {
-                font-family: "Segoe UI Symbol", sans-serif;
-            }
-            .md-diagram-panel > svg {
-                max-width: 100%;
-            }
-            [lang="flow"] svg,
-            [lang="mermaid"] svg {
-                max-width: 100%;
-                height: auto;
-            }
-            [lang="mermaid"] .node text {
-                font-size: 1rem;
-            }
-            table tr th {
-                border-bottom-width: 0px;
-                border-bottom-style: none;
-                border-bottom-color: currentcolor;
-            }
-            video {
-                max-width: 100%;
-                display: block;
-                margin: 0px auto;
-            }
-            iframe {
-                max-width: 100%;
-                width: 100%;
-                border: medium;
-            }
-            .highlight td,
-            .highlight tr {
-                border: 0px;
-            }
-            mark {
-                background: rgb(255, 255, 0);
-                color: rgb(0, 0, 0);
-            }
-            .md-html-inline .md-plain,
-            .md-html-inline strong,
-            mark .md-inline-math,
-            mark strong {
-                color: inherit;
-            }
-            .md-expand mark .md-meta {
-                opacity: 0.3 !important;
-            }
-            mark .md-meta {
-                color: rgb(0, 0, 0);
-            }
-            @media print {
-                .typora-export h1,
-                .typora-export h2,
-                .typora-export h3,
-                .typora-export h4,
-                .typora-export h5,
-                .typora-export h6 {
-                    break-inside: avoid;
-                }
-            }
-            .md-diagram-panel .messageText {
-                stroke: none !important;
-            }
-            .md-diagram-panel .start-state {
-                fill: var(--node-fill);
-            }
-            .md-diagram-panel .edgeLabel rect {
-                opacity: 1 !important;
-            }
-            .md-fences.md-fences-math {
-                font-size: 1em;
-            }
-            .md-fences-advanced:not(.md-focus) {
-                padding: 0px;
-                white-space: nowrap;
-                border: 0px;
-            }
-            .md-fences-advanced:not(.md-focus) {
-                background: inherit;
-            }
-            .mermaid-svg {
-                margin: auto;
-            }
-            .typora-export-show-outline .typora-export-content {
-                max-width: 1440px;
-                margin: auto;
-                display: flex;
-                flex-direction: row;
-            }
-            .typora-export-sidebar {
-                width: 300px;
-                font-size: 0.8rem;
-                margin-top: 80px;
-                margin-right: 18px;
-            }
-            .typora-export-show-outline #write {
-                --webkit-flex: 2;
-                flex: 2 1 0%;
-            }
-            .typora-export-sidebar .outline-content {
-                position: fixed;
-                top: 0px;
-                max-height: 100%;
-                overflow: hidden auto;
-                padding-bottom: 30px;
-                padding-top: 60px;
-                width: 300px;
-            }
-            @media screen and (max-width: 1024px) {
-                .typora-export-sidebar,
-                .typora-export-sidebar .outline-content {
-                    width: 240px;
-                }
-            }
-            @media screen and (max-width: 800px) {
-                .typora-export-sidebar {
-                    display: none;
-                }
-            }
-            .outline-content li,
-            .outline-content ul {
-                margin-left: 0px;
-                margin-right: 0px;
-                padding-left: 0px;
-                padding-right: 0px;
-                list-style: none;
-                overflow-wrap: anywhere;
-            }
-            .outline-content ul {
-                margin-top: 0px;
-                margin-bottom: 0px;
-            }
-            .outline-content strong {
-                font-weight: 400;
-            }
-            .outline-expander {
-                width: 1rem;
-                height: 1.428571rem;
-                position: relative;
-                display: table-cell;
-                vertical-align: middle;
-                cursor: pointer;
-                padding-left: 4px;
-            }
-            .outline-expander::before {
-                content: "";
-                position: relative;
-                font-family: Ionicons;
-                display: inline-block;
-                font-size: 8px;
-                vertical-align: middle;
-            }
-            .outline-item {
-                padding-top: 3px;
-                padding-bottom: 3px;
-                cursor: pointer;
-            }
-            .outline-expander:hover::before {
-                content: "";
-            }
-            .outline-h1 > .outline-item {
-                padding-left: 0px;
-            }
-            .outline-h2 > .outline-item {
-                padding-left: 1em;
-            }
-            .outline-h3 > .outline-item {
-                padding-left: 2em;
-            }
-            .outline-h4 > .outline-item {
-                padding-left: 3em;
-            }
-            .outline-h5 > .outline-item {
-                padding-left: 4em;
-            }
-            .outline-h6 > .outline-item {
-                padding-left: 5em;
-            }
-            .outline-label {
-                cursor: pointer;
-                display: table-cell;
-                vertical-align: middle;
-                text-decoration: none;
-                color: inherit;
-            }
-            .outline-label:hover {
-                text-decoration: underline;
-            }
-            .outline-item:hover {
-                border-color: rgb(245, 245, 245);
-                background-color: var(--item-hover-bg-color);
-            }
-            .outline-item:hover {
-                margin-left: -28px;
-                margin-right: -28px;
-                border-left-width: 28px;
-                border-left-style: solid;
-                border-left-color: transparent;
-                border-right-width: 28px;
-                border-right-style: solid;
-                border-right-color: transparent;
-            }
-            .outline-item-single .outline-expander::before,
-            .outline-item-single .outline-expander:hover::before {
-                display: none;
-            }
-            .outline-item-open > .outline-item > .outline-expander::before {
-                content: "";
-            }
-            .outline-children {
-                display: none;
-            }
-            .info-panel-tab-wrapper {
-                display: none;
-            }
-            .outline-item-open > .outline-children {
-                display: block;
-            }
-            .typora-export .outline-item {
-                padding-top: 1px;
-                padding-bottom: 1px;
-            }
-            .typora-export .outline-item:hover {
-                margin-right: -8px;
-                border-right-width: 8px;
-                border-right-style: solid;
-                border-right-color: transparent;
-            }
-            .typora-export .outline-expander::before {
-                content: "+";
-                font-family: inherit;
-                top: -1px;
-            }
-            .typora-export .outline-expander:hover::before,
-            .typora-export .outline-item-open > .outline-item > .outline-expander::before {
-                content: "−";
-            }
-            .typora-export-collapse-outline .outline-children {
-                display: none;
-            }
-            .typora-export-collapse-outline .outline-item-open > .outline-children,
-            .typora-export-no-collapse-outline .outline-children {
-                display: block;
-            }
-            .typora-export-no-collapse-outline .outline-expander::before {
-                content: "" !important;
-            }
-            .typora-export-show-outline .outline-item-active > .outline-item .outline-label {
-                font-weight: 700;
-            }
-            .md-inline-math-container mjx-container {
-                zoom: 0.95;
-            }
-            mjx-container {
-                break-inside: avoid;
-            }
-            .md-alert.md-alert-note {
-                border-left-color: rgb(9, 105, 218);
-            }
-            .md-alert.md-alert-important {
-                border-left-color: rgb(130, 80, 223);
-            }
-            .md-alert.md-alert-warning {
-                border-left-color: rgb(154, 103, 0);
-            }
-            .md-alert.md-alert-tip {
-                border-left-color: rgb(31, 136, 61);
-            }
-            .md-alert.md-alert-caution {
-                border-left-color: rgb(207, 34, 46);
-            }
-            .md-alert {
-                padding: 0px 1em;
-                margin-bottom: 16px;
-                color: inherit;
-                border-left-width: 0.25em;
-                border-left-style: solid;
-                border-left-color: rgb(0, 0, 0);
-            }
-            .md-alert-text-note {
-                color: rgb(9, 105, 218);
-            }
-            .md-alert-text-important {
-                color: rgb(130, 80, 223);
-            }
-            .md-alert-text-warning {
-                color: rgb(154, 103, 0);
-            }
-            .md-alert-text-tip {
-                color: rgb(31, 136, 61);
-            }
-            .md-alert-text-caution {
-                color: rgb(207, 34, 46);
-            }
-            .md-alert-text {
-                font-size: 0.9rem;
-                font-weight: 700;
-            }
-            .md-alert-text svg {
-                fill: currentcolor;
-                position: relative;
-                top: 0.125em;
-                margin-right: 1ch;
-                overflow: visible;
-            }
-            .md-alert-text-container::after {
-                content: attr(data-text);
-                text-transform: capitalize;
-                pointer-events: none;
-                margin-right: 1ch;
-            }
-        </style>
-        <style type="text/css" id="style-theme_css">
-            /*
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.428571; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+.md-url, a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+img:not([height]) { height: auto; }
+button, input, select, textarea { color: inherit; font-style: inherit; font-variant-caps: inherit; font-weight: inherit; font-width: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-size-adjust: inherit; font-kerning: inherit; font-variant-alternates: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-variant-position: inherit; font-variant-emoji: inherit; font-feature-settings: inherit; font-optical-sizing: inherit; font-variation-settings: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+svg sub, svg sup { position: static; }
+.nodeLabel p { padding-right: 2px; padding-left: 2px; }
+.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
+foreignObject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right-width: 0px; border-right-style: none; border-right-color: currentcolor; background-color: inherit; }
+.CodeMirror-linenumber { -webkit-user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; position: relative; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: medium; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom-width: 0px; border-bottom-style: none; border-bottom-color: currentcolor; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: medium; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.428571rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left-width: 28px; border-left-style: solid; border-left-color: transparent; border-right-width: 28px; border-right-style: solid; border-right-color: transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right-width: 8px; border-right-style: solid; border-right-color: transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left-width: 0.25em; border-left-style: solid; border-left-color: rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<style type='text/css'  id="style-theme_css">/*
  * Readable Resume, a Typora theme for one-page resumes
  * https://readableresume.com
  *
@@ -974,630 +244,372 @@
  * MIT License. Copyright (c) 2026 Super Lede.
  */
 
-            :root {
-                /* One point at Typora's default font size (14px is 10.5pt). Sizes below
+:root {
+	/* One point at Typora's default font size (14px is 10.5pt). Sizes below
 	   are in these, so changing the font size in Typora's settings scales the
 	   whole sheet and keeps the proportions of the printed page. */
-                --pt: calc(1rem / 10.5);
+	--pt: calc(1rem / 10.5);
 
-                --rr-ink: #000;
-                --rr-paper: #fff;
-                --rr-desk: #e4e5e7;
-                --rr-muted: #5f6368;
-                --rr-guide: #80868b;
-                --rr-font: Georgia, Gelasio, "Times New Roman", serif;
-                --rr-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--rr-ink: #000;
+	--rr-paper: #fff;
+	--rr-desk: #e4e5e7;
+	--rr-muted: #5f6368;
+	--rr-guide: #80868b;
+	--rr-font: Georgia, Gelasio, "Times New Roman", serif;
+	--rr-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-                /* The sheet on screen is as narrow as A4 (595 pt) and as short as Letter
+	/* The sheet on screen is as narrow as A4 (595 pt) and as short as Letter
 	   (792 pt), with the 16 mm margins Typora uses for PDFs by default. So
 	   whatever sits above the dashed line fits on one page of either size. */
-                --rr-sheet-width: calc(595.28 * var(--pt));
-                --rr-sheet-margin: calc(45.35 * var(--pt));
-                --rr-text-height: calc(701.3 * var(--pt));
+	--rr-sheet-width: calc(595.28 * var(--pt));
+	--rr-sheet-margin: calc(45.35 * var(--pt));
+	--rr-text-height: calc(701.3 * var(--pt));
 
-                /* Typora's own variables */
-                --bg-color: var(--rr-paper);
-                --text-color: var(--rr-ink);
-                --md-char-color: var(--rr-guide);
-                --meta-content-color: var(--rr-muted);
-            }
+	/* Typora's own variables */
+	--bg-color: var(--rr-paper);
+	--text-color: var(--rr-ink);
+	--md-char-color: var(--rr-guide);
+	--meta-content-color: var(--rr-muted);
+}
 
-            html {
-                font-size: 14px;
-                color: var(--rr-ink);
-            }
+html {
+	font-size: 14px;
+	color: var(--rr-ink);
+}
 
-            #write {
-                box-sizing: border-box;
-                color: var(--rr-ink);
-                font-family: var(--rr-font);
-                font-size: calc(10.5 * var(--pt));
-                line-height: 1.25;
-                /* A long email address or link breaks instead of running off the sheet */
-                overflow-wrap: break-word;
-            }
+#write {
+	box-sizing: border-box;
+	color: var(--rr-ink);
+	font-family: var(--rr-font);
+	font-size: calc(10.5 * var(--pt));
+	line-height: 1.25;
+	/* A long email address or link breaks instead of running off the sheet */
+	overflow-wrap: break-word;
+}
 
-            /* ---------- The page ---------- */
+/* ---------- The page ---------- */
 
-            #write h1,
-            #write h2,
-            #write h3,
-            #write h4,
-            #write h5,
-            #write h6 {
-                margin: 0;
-                padding: 0;
-                color: inherit;
-                font-family: inherit;
-                font-size: inherit;
-                font-weight: bold;
-                line-height: inherit;
-            }
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: bold;
+	line-height: inherit;
+}
 
-            #write h1 {
-                font-size: calc(20 * var(--pt));
-                line-height: 1.2;
-                text-align: center;
-            }
+#write h1 {
+	font-size: calc(20 * var(--pt));
+	line-height: 1.2;
+	text-align: center;
+}
 
-            /* The contact line */
-            #write h1 + p {
-                margin-top: calc(2 * var(--pt));
-                text-align: center;
-            }
+/* The contact line */
+#write h1 + p {
+	margin-top: calc(2 * var(--pt));
+	text-align: center;
+}
 
-            #write h2 {
-                margin-top: calc(6 * var(--pt));
-                margin-bottom: calc(2 * var(--pt));
-                padding-bottom: calc(1.5 * var(--pt));
-                border-bottom: calc(0.75 * var(--pt)) solid var(--rr-ink);
-                font-size: calc(11 * var(--pt));
-                text-align: center;
-                text-transform: uppercase;
-            }
+#write h2 {
+	margin-top: calc(6 * var(--pt));
+	margin-bottom: calc(2 * var(--pt));
+	padding-bottom: calc(1.5 * var(--pt));
+	border-bottom: calc(0.75 * var(--pt)) solid var(--rr-ink);
+	font-size: calc(11 * var(--pt));
+	text-align: center;
+	text-transform: uppercase;
+}
 
-            /* A little more room under the contact line, and after an entry that has no
+/* A little more room under the contact line, and after an entry that has no
    bullets (an entry with bullets gets it from the list's bottom margin) */
-            #write h1 + h2,
-            #write h1 + p + h2 {
-                margin-top: calc(9 * var(--pt));
-            }
+#write h1 + h2,
+#write h1 + p + h2 {
+	margin-top: calc(9 * var(--pt));
+}
 
-            #write h3 + h2,
-            #write h4 + h2 {
-                margin-top: calc(8.5 * var(--pt));
-            }
+#write h3 + h2,
+#write h4 + h2 {
+	margin-top: calc(8.5 * var(--pt));
+}
 
-            /* Entry lines: ### for the company or school, #### for the job title or
+/* Entry lines: ### for the company or school, #### for the job title or
    degree. Flex pushes the text in backticks to the right margin and keeps
    it in reading order; a float or an absolute position would move it in the
    PDF's text. When the left part is too long, the right part drops to the
    next line, still right-aligned. */
-            #write h3,
-            #write h4 {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: baseline;
-                /* Each piece of a flex line is its own box. Typora's export can collapse
+#write h3,
+#write h4 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	/* Each piece of a flex line is its own box. Typora's export can collapse
 	   spaces at their edges, which would glue "Club |" to "Treasurer". */
-                white-space: pre-wrap;
-                /* An empty heading still shows a line to type in */
-                min-height: 1.25em;
-            }
+	white-space: pre-wrap;
+	/* An empty heading still shows a line to type in */
+	min-height: 1.25em;
+}
 
-            #write h3 {
-                margin-top: calc(8.5 * var(--pt));
-            }
+#write h3 {
+	margin-top: calc(8.5 * var(--pt));
+}
 
-            #write h2 + h3 {
-                margin-top: 0;
-            }
+#write h2 + h3 {
+	margin-top: 0;
+}
 
-            #write h4 {
-                font-style: italic;
-                font-weight: normal;
-            }
+#write h4 {
+	font-style: italic;
+	font-weight: normal;
+}
 
-            #write h3 em,
-            #write h3 code {
-                font-weight: normal;
-            }
+#write h3 em,
+#write h3 code {
+	font-weight: normal;
+}
 
-            /* In the PDF the code element sits right in the heading. In the editor
+/* In the PDF the code element sits right in the heading. In the editor
    Typora wraps it in a span with the backticks, and the span is the box. */
-            #write h3 > code,
-            #write h3 > [md-inline="code"],
-            #write h4 > code,
-            #write h4 > [md-inline="code"] {
-                margin-left: auto;
-                padding-left: 1em;
-                white-space: nowrap;
-            }
+#write h3 > code,
+#write h3 > [md-inline="code"],
+#write h4 > code,
+#write h4 > [md-inline="code"] {
+	margin-left: auto;
+	padding-left: 1em;
+	white-space: nowrap;
+}
 
-            /* When Typora prints, it adds an invisible 100px block after plain headings
+/* When Typora prints, it adds an invisible 100px block after plain headings
    so a heading isn't left alone at the bottom of a page. In a flex line that
    block would become a third piece and push the text down, so it's turned
    off here and done with a smaller padding in the print rules at the end. */
-            #write h3::after,
-            #write h4::after {
-                content: none;
-            }
+#write h3::after,
+#write h4::after {
+	content: none;
+}
 
-            #write p {
-                margin: 0;
-            }
+#write p {
+	margin: 0;
+}
 
-            #write strong {
-                font-weight: bold;
-            }
+#write strong {
+	font-weight: bold;
+}
 
-            /* Bullets hang the way they do in the original: text at 0.25 in */
-            #write ul,
-            #write ol {
-                margin: 0 0 calc(8.5 * var(--pt));
-                padding-left: calc(18 * var(--pt));
-            }
+/* Bullets hang the way they do in the original: text at 0.25 in */
+#write ul,
+#write ol {
+	margin: 0 0 calc(8.5 * var(--pt));
+	padding-left: calc(18 * var(--pt));
+}
 
-            #write li {
-                margin: 0;
-                break-inside: avoid;
-            }
+#write li {
+	margin: 0;
+	break-inside: avoid;
+}
 
-            #write li > p {
-                margin: 0;
-            }
+#write li > p {
+	margin: 0;
+}
 
-            #write li > ul,
-            #write li > ol {
-                margin-bottom: 0;
-            }
+#write li > ul,
+#write li > ol {
+	margin-bottom: 0;
+}
 
-            #write a {
-                color: inherit;
-                text-decoration: underline;
-                text-decoration-thickness: calc(0.5 * var(--pt));
-                text-underline-offset: 0.15em;
-            }
+#write a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: calc(0.5 * var(--pt));
+	text-underline-offset: 0.15em;
+}
 
-            /* Backticks mean "right margin" in a ### or #### line. Anywhere else the
+/* Backticks mean "right margin" in a ### or #### line. Anywhere else the
    text looks like the text around it, so nothing in the PDF ends up in a
    code font. */
-            #write code {
-                padding: 0;
-                border: 0;
-                border-radius: 0;
-                background: none;
-                color: inherit;
-                font: inherit;
-            }
+#write code {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+}
 
-            /* ---------- Things a resume rarely needs, kept plain ---------- */
+/* ---------- Things a resume rarely needs, kept plain ---------- */
 
-            #write hr {
-                height: 0;
-                margin: calc(6 * var(--pt)) 0;
-                border: 0;
-                border-top: calc(0.75 * var(--pt)) solid var(--rr-ink);
-            }
+#write hr {
+	height: 0;
+	margin: calc(6 * var(--pt)) 0;
+	border: 0;
+	border-top: calc(0.75 * var(--pt)) solid var(--rr-ink);
+}
 
-            #write blockquote {
-                margin: 0 0 calc(6 * var(--pt));
-                padding: 0 0 0 calc(9 * var(--pt));
-                border-left: calc(0.75 * var(--pt)) solid var(--rr-ink);
-            }
+#write blockquote {
+	margin: 0 0 calc(6 * var(--pt));
+	padding: 0 0 0 calc(9 * var(--pt));
+	border-left: calc(0.75 * var(--pt)) solid var(--rr-ink);
+}
 
-            #write table {
-                margin: 0 0 calc(6 * var(--pt));
-                border-collapse: collapse;
-            }
+#write table {
+	margin: 0 0 calc(6 * var(--pt));
+	border-collapse: collapse;
+}
 
-            #write th,
-            #write td {
-                padding: calc(2 * var(--pt)) calc(6 * var(--pt));
-                border: calc(0.5 * var(--pt)) solid var(--rr-ink);
-                text-align: left;
-            }
+#write th,
+#write td {
+	padding: calc(2 * var(--pt)) calc(6 * var(--pt));
+	border: calc(0.5 * var(--pt)) solid var(--rr-ink);
+	text-align: left;
+}
 
-            #write .md-fences {
-                margin: 0 0 calc(6 * var(--pt));
-                padding: calc(6 * var(--pt)) calc(8 * var(--pt));
-                background: #f3f4f5;
-                font-family: var(--monospace);
-                font-size: calc(9 * var(--pt));
-                line-height: 1.4;
-            }
+#write .md-fences {
+	margin: 0 0 calc(6 * var(--pt));
+	padding: calc(6 * var(--pt)) calc(8 * var(--pt));
+	background: #f3f4f5;
+	font-family: var(--monospace);
+	font-size: calc(9 * var(--pt));
+	line-height: 1.4;
+}
 
-            /* YAML front matter: shown while editing, never exported */
-            #write pre.md-meta-block {
-                margin: 0 0 calc(12 * var(--pt));
-                padding: calc(6 * var(--pt)) calc(8 * var(--pt));
-                background: #f3f4f5;
-                color: var(--rr-muted);
-                font-family: var(--monospace);
-                font-size: calc(9 * var(--pt));
-                line-height: 1.4;
-            }
+/* YAML front matter: shown while editing, never exported */
+#write pre.md-meta-block {
+	margin: 0 0 calc(12 * var(--pt));
+	padding: calc(6 * var(--pt)) calc(8 * var(--pt));
+	background: #f3f4f5;
+	color: var(--rr-muted);
+	font-family: var(--monospace);
+	font-size: calc(9 * var(--pt));
+	line-height: 1.4;
+}
 
-            /* ---------- On screen: the resume as a sheet on a desk ---------- */
+/* ---------- On screen: the resume as a sheet on a desk ---------- */
 
-            @media screen {
-                html {
-                    background: var(--rr-desk);
-                }
+@media screen {
+	html {
+		background: var(--rr-desk);
+	}
 
-                #write {
-                    max-width: var(--rr-sheet-width);
-                    margin: calc(24 * var(--pt)) auto calc(48 * var(--pt));
-                    padding: var(--rr-sheet-margin);
-                    background: var(--rr-paper);
-                    box-shadow:
-                        0 1px 3px rgb(0 0 0 / 0.12),
-                        0 12px 32px -16px rgb(0 0 0 / 0.3);
-                }
+	#write {
+		max-width: var(--rr-sheet-width);
+		margin: calc(24 * var(--pt)) auto calc(48 * var(--pt));
+		padding: var(--rr-sheet-margin);
+		background: var(--rr-paper);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 12px 32px -16px rgb(0 0 0 / 0.3);
+	}
 
-                /* At least one page tall, so the line below always lands on the sheet.
+	/* At least one page tall, so the line below always lands on the sheet.
 	   The first selector outranks Typora's own min-height in its macOS
 	   seamless window style. */
-                .mac-seamless-mode #write,
-                #write {
-                    min-height: calc(var(--rr-text-height) + 2 * var(--rr-sheet-margin));
-                }
+	.mac-seamless-mode #write,
+	#write {
+		min-height: calc(var(--rr-text-height) + 2 * var(--rr-sheet-margin));
+	}
 
-                /* Where page 1 ends. Editor only: it isn't in the PDF or exported HTML. */
-                #write::before {
-                    content: "Page 2";
-                    content: "Page 2" / "";
-                    position: absolute;
-                    top: calc(var(--rr-sheet-margin) + var(--rr-text-height));
-                    left: 0;
-                    right: 0;
-                    padding: 4px 0 0 12px;
-                    border-top: 1px dashed var(--rr-guide);
-                    color: var(--rr-muted);
-                    font: 10px/1 var(--rr-font-ui);
-                    pointer-events: none;
-                }
+	/* Where page 1 ends. Editor only: it isn't in the PDF or exported HTML. */
+	#write::before {
+		content: "Page 2";
+		content: "Page 2" / "";
+		position: absolute;
+		top: calc(var(--rr-sheet-margin) + var(--rr-text-height));
+		left: 0;
+		right: 0;
+		padding: 4px 0 0 12px;
+		border-top: 1px dashed var(--rr-guide);
+		color: var(--rr-muted);
+		font: 10px/1 var(--rr-font-ui);
+		pointer-events: none;
+	}
 
-                .typora-export #write::before {
-                    content: none;
-                }
+	.typora-export #write::before {
+		content: none;
+	}
 
-                /* Typewriter mode and YAML front matter push the text down on screen but
+	/* Typewriter mode and YAML front matter push the text down on screen but
 	   not in the PDF, so the line would sit too high. It's hidden then. The
 	   :has() rule is on its own so an engine without :has() only skips it. */
-                #write.typewriter-mode::before {
-                    content: none;
-                }
+	#write.typewriter-mode::before {
+		content: none;
+	}
 
-                #write:has(> pre.md-meta-block)::before {
-                    content: none;
-                }
-            }
+	#write:has(> pre.md-meta-block)::before {
+		content: none;
+	}
+}
 
-            /* Narrow windows: no desk, the sheet fills the width. The line goes too,
+/* Narrow windows: no desk, the sheet fills the width. The line goes too,
    since the label would sit on the text. */
-            @media screen and (max-width: 640px) {
-                html {
-                    background: var(--rr-paper);
-                }
+@media screen and (max-width: 640px) {
+	html {
+		background: var(--rr-paper);
+	}
 
-                #write {
-                    margin: 0 auto;
-                    padding: 24px 20px 40px;
-                    box-shadow: none;
-                }
+	#write {
+		margin: 0 auto;
+		padding: 24px 20px 40px;
+		box-shadow: none;
+	}
 
-                .mac-seamless-mode #write,
-                #write {
-                    min-height: 0;
-                }
+	.mac-seamless-mode #write,
+	#write {
+		min-height: 0;
+	}
 
-                #write::before {
-                    content: none;
-                }
-            }
+	#write::before {
+		content: none;
+	}
+}
 
-            /* ---------- Print and PDF ---------- */
+/* ---------- Print and PDF ---------- */
 
-            @media print {
-                /* The PDF keeps the original sizes whatever font size Typora is set to.
+@media print {
+	/* The PDF keeps the original sizes whatever font size Typora is set to.
 	   Typora writes that setting onto the exported page as an inline
 	   !important size on html, so it can't be undone there; the theme's own
 	   unit is reset instead. */
-                :root {
-                    --pt: 1pt;
-                }
+	:root {
+		--pt: 1pt;
+	}
 
-                /* Links still work in the PDF but look like the rest of the text */
-                #write a {
-                    text-decoration: none;
-                }
+	/* Links still work in the PDF but look like the rest of the text */
+	#write a {
+		text-decoration: none;
+	}
 
-                /* Typora positions lists (position: relative), and Chrome draws
+	/* Typora positions lists (position: relative), and Chrome draws
 	   positioned boxes after everything else on the page. Left alone, every
 	   bullet would come at the very end of the PDF's text, after the skills,
 	   which is how a parser reading the text in order would see the resume. */
-                #write ul,
-                #write ol,
-                #write li:not(.task-list-item) {
-                    position: static;
-                }
+	#write ul,
+	#write ol,
+	#write li:not(.task-list-item) {
+		position: static;
+	}
 
-                /* What Typora's invisible block does for other themes (see above), with
+	/* What Typora's invisible block does for other themes (see above), with
 	   one line of room instead of 100px: an entry line moves to the next page
 	   unless the line after it fits too. Chrome already avoids a break there;
 	   this is for print engines that don't. 100px is about six lines and
 	   would push the last entry of a full page onto page 2. */
-                #write h3,
-                #write h4 {
-                    padding-bottom: 1.25em;
-                    margin-bottom: -1.25em;
-                }
-            }
-        </style>
-        <style type="text/css" id="style-lp">
-            ol,
-            ul {
-                padding-left: 40px;
-            }
-        </style>
-        <style type="text/css" id="style-mac-print">
-            @media print {
-                @page {
-                    margin: 0 0 0 0;
-                }
-                body.typora-export {
-                    padding-left: 0;
-                    padding-right: 0;
-                }
-                #write {
-                    padding: 0;
-                }
-            }
-        </style>
+	#write h3,
+	#write h4 {
+		padding-bottom: 1.25em;
+		margin-bottom: -1.25em;
+	}
+}
+</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+<style type='text/css'  id="style-mac-print"> @media print { @page {margin: 0 0 0 0;} body.typora-export {padding-left: 0; padding-right: 0;} #write {padding:0;}}</style>
 
-        <title></title>
-    </head>
-    <body class="typora-export">
-        <div class="typora-export-content">
-            <div id="write" class="">
-                <h1 id="hiroki-sakuma"><span>Hiroki Sakuma</span></h1>
-                <p>
-                    <a href="https://hirokisakuma.com"><span>Homepage</span></a
-                    ><span> | </span><a href="https://github.com/skmhrk1209"><span>GitHub</span></a
-                    ><span> | </span
-                    ><a href="https://www.linkedin.com/in/hiroki-sakuma-9a20a4255"><span>LinkedIn</span></a
-                    ><span> | </span
-                    ><a href="https://scholar.google.com/citations?user=pxwY9qIAAAAJ"><span>Google Scholar</span></a>
-                </p>
-                <h2 id="education"><span>Education</span></h2>
-                <h3 id="institute-of-science-tokyo--tokyo-japan">
-                    <span>Institute of Science Tokyo </span><code>Tokyo, Japan</code>
-                </h3>
-                <h4 id="phd-in-systems-and-control-engineering--sep-2025----sep-2028-expected">
-                    <span>Ph.D. in Systems and Control Engineering </span><code>Sep 2025 – Sep 2028 (expected)</code>
-                </h4>
-                <ul>
-                    <li>
-                        <p><span>Supervisor: Masatoshi Okutomi</span></p>
-                    </li>
-                    <li>
-                        <p><span>Research field: Machine learning, Computer vision, Computer graphics</span></p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Reformulated SDF-based volume rendering as probabilistic surface rendering, where each
-                                pixel color is modeled as a mixture distribution induced by the random first ray–surface
-                                intersection. Introduced Stochastic Signed Distance Processes (SSDP), which model the
-                                SDF along each ray as a stochastic process, inducing a first-passage-time distribution
-                                for each ray; published in TMLR 2026.</span
-                            >
-                        </p>
-                    </li>
-                </ul>
-                <h3 id="waseda-university--tokyo-japan"><span>Waseda University </span><code>Tokyo, Japan</code></h3>
-                <h4 id="be-in-computer-science-and-engineering--apr-2013----mar-2019">
-                    <span>B.E. in Computer Science and Engineering </span><code>Apr 2013 – Mar 2019</code>
-                </h4>
-                <ul>
-                    <li>
-                        <p><span>Supervisor: Tetsunori Kobayashi</span></p>
-                    </li>
-                    <li>
-                        <p><span>Research field: Computer vision</span></p>
-                    </li>
-                </ul>
-                <h2 id="work"><span>Work</span></h2>
-                <h3 id="t2-inc--tokyo-japan"><span>T2 Inc. </span><code>Tokyo, Japan</code></h3>
-                <h4 id="software-engineer--tech-lead---perception--feb-2024----aug-2025">
-                    <span>Software Engineer / Tech Lead - Perception </span><code>Feb 2024 – Aug 2025</code>
-                </h4>
-                <ul>
-                    <li>
-                        <p>
-                            <span
-                                >Led the development of robust multi-modal 3D object detectors using cameras, LiDARs,
-                                and radars for level-4 autonomous driving trucks as the Tech Lead of the Perception
-                                team.</span
-                            >
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Implemented various multi-modal 3D object detectors from scratch, such as BEVFusion and
-                                Cross-Modal Transformer, and demonstrated the effectiveness of utilizing cameras for
-                                rainy scenes where LiDAR point clouds are not reliable.</span
-                            >
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Developed a method to quantify epistemic uncertainty in a single forward pass based on
-                                Evidential Deep Learning and incorporated it into the team&#39;s object detector, making
-                                it possible to automatically detect out-of-distribution scenes during autonomous
-                                driving.</span
-                            >
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Developed a Quantization-Aware Training method that directly optimizes the dynamic
-                                range of each layer based on the task loss, enabling INT8 quantization while maintaining
-                                accuracy even for high-dynamic-range inputs such as point clouds.</span
-                            >
-                        </p>
-                    </li>
-                </ul>
-                <h3 id="sensetime-japan-ltd--tokyo-japan">
-                    <span>SenseTime Japan Ltd. </span><code>Tokyo, Japan</code>
-                </h3>
-                <h4 id="researcher--senior-researcher--may-2019----jan-2024">
-                    <span>Researcher / Senior Researcher </span><code>May 2019 – Jan 2024</code>
-                </h4>
-                <ul>
-                    <li>
-                        <p>
-                            <span
-                                >Developed robust perception models for autonomous driving (AD) and advanced
-                                driver-assistance systems (ADAS) in collaboration with a major automobile
-                                manufacturer.</span
-                            >
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Developed a stereo depth estimator for robotic lawnmowers by designing an
-                                image-to-image style transfer for stereo images and applying it to unsupervised domain
-                                adaptation from synthetic to real data, avoiding costly 3D data collection with LiDARs.
-                                Published at ICRA 2021.</span
-                            >
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Developed a gaze estimator for driver monitoring systems (DMS), combining a photometric
-                                data augmentation based on Perlin noise for illumination robustness with
-                                meta-learning-based semi-supervised learning to exploit a large amount of unlabeled
-                                data. Devised a novel pruning method that lets the gaze estimator run on edge devices
-                                within 10 milliseconds.</span
-                            >
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Independently built a PyTorch-based object detection framework from scratch for
-                                autonomous driving projects, covering various object detectors and training algorithms
-                                such as meta-learning, channel pruning, and quantization-aware training; the framework
-                                was used in various projects of the company. Integrated uncertainty quantification into
-                                object detection and designed uncertainty-based active learning for an effective
-                                annotation pipeline.</span
-                            >
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Devised a novel weakly supervised 3D object detection method to avoid the prohibitive
-                                cost of annotating 3D labels on LiDAR point clouds, decomposing the signed distance
-                                field (SDF) of each instance into a cuboid SDF and a novel </span
-                            ><em><span>residual distance field</span></em
-                            ><span>
-                                and integrating SDF-based volumetric rendering into auto-labeling. Achieved performance
-                                comparable to fully supervised methods; presented at CVPR 2024.</span
-                            >
-                        </p>
-                    </li>
-                </ul>
-                <h2 id="publications"><span>Publications</span></h2>
-                <ul>
-                    <li>
-                        <p>
-                            <strong><span>Hiroki Sakuma</span></strong
-                            ><span>, Masatoshi Okutomi. Stochastic Signed Distance Processes. </span
-                            ><em><span>Transactions on Machine Learning Research (TMLR)</span></em
-                            ><span>, 2026.</span>
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span>Zihua Liu</span><span>*</span><span>, </span
-                            ><strong><span>Hiroki Sakuma</span><span>*</span></strong
-                            ><span
-                                >, Masatoshi Okutomi. VSRD: Instance-Aware Volumetric Silhouette Rendering for Weakly
-                                Supervised 3D Object Detection. </span
-                            ><em
-                                ><span
-                                    >Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
-                                    (CVPR)</span
-                                ></em
-                            ><span>, 2024. (</span><span>*</span><span> Equal contribution)</span>
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <strong><span>Hiroki Sakuma</span></strong
-                            ><span
-                                >, Yoshinori Konishi. Geometry-Aware Unsupervised Domain Adaptation for Stereo Matching. </span
-                            ><em><span>2021 IEEE International Conference on Robotics and Automation (ICRA)</span></em
-                            ><span>, 2021.</span>
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span>Yuhki Hatakeyama, </span><strong><span>Hiroki Sakuma</span></strong
-                            ><span
-                                >, Yoshinori Konishi, Kohei Suenaga. Visualizing Color-wise Saliency of Black-Box Image
-                                Classification Models. </span
-                            ><em><span>Proceedings of the Asian Conference on Computer Vision (ACCV)</span></em
-                            ><span>, 2020.</span>
-                        </p>
-                    </li>
-                </ul>
-                <h2 id="awards-and-honors"><span>Awards and Honors</span></h2>
-                <ul>
-                    <li>
-                        <p><span>Gold Reviewer (International Conference on Machine Learning, 2026)</span></p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >JST BOOST (Japan Science and Technology Agency, 2025) - Selected as a supported
-                                doctoral student of the Program for Development of Co-creative Experts towards Top-level
-                                AI Research (Science Tokyo BOOST), Grant Number JPMJBS2430.</span
-                            >
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Outstanding Award (SenseTime Group Inc., 2022) - Awarded for exceptional contributions
-                                to autonomous driving projects.</span
-                            >
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <span
-                                >Excellent Paper Award (Meeting on Image Recognition and Understanding, 2020) - Awarded
-                                for the paper on unsupervised domain adaptation for stereo matching.</span
-                            >
-                        </p>
-                    </li>
-                </ul>
-                <h2 id="skills"><span>Skills</span></h2>
-                <p>
-                    <strong><span>Technical:</span></strong
-                    ><span> C/C++, Python, GLSL, PyTorch, TensorFlow</span> <strong><span>Languages:</span></strong
-                    ><span> Japanese (native), English (intermediate)</span>
-                </p>
-            </div>
-        </div>
-    </body>
+<title></title>
+</head>
+<body class='typora-export'><div class='typora-export-content'>
+<div id='write'  class=''><h1 id='hiroki-sakuma'><span>Hiroki Sakuma</span></h1><p><a href='https://hirokisakuma.com'><span>Homepage</span></a><span> | </span><a href='https://github.com/skmhrk1209'><span>GitHub</span></a><span> | </span><a href='https://www.linkedin.com/in/hiroki-sakuma-9a20a4255'><span>LinkedIn</span></a><span> | </span><a href='https://scholar.google.com/citations?user=pxwY9qIAAAAJ'><span>Google Scholar</span></a></p><h2 id='education'><span>Education</span></h2><h3 id='institute-of-science-tokyo-`tokyo-japan`'><span>Institute of Science Tokyo </span><code>Tokyo, Japan</code></h3><h4 id='phd-in-systems-and-control-engineering-`sep-2025----sep-2028-expected`'><span>Ph.D. in Systems and Control Engineering </span><code>Sep 2025 – Sep 2028 (expected)</code></h4><ul><li><p><span>Supervisor: Masatoshi Okutomi</span></p></li><li><p><span>Research field: Machine learning, Computer vision, Computer graphics</span></p></li><li><p><span>Reformulated SDF-based volume rendering as probabilistic surface rendering, where each pixel color is modeled as a mixture distribution induced by the random first ray–surface intersection. Introduced Stochastic Signed Distance Processes (SSDP), which model the SDF along each ray as a stochastic process, inducing a first-passage-time distribution for each ray; published in TMLR 2026.</span></p></li></ul><h3 id='waseda-university-`tokyo-japan`'><span>Waseda University </span><code>Tokyo, Japan</code></h3><h4 id='be-in-computer-science-and-engineering-`apr-2013----mar-2019`'><span>B.E. in Computer Science and Engineering </span><code>Apr 2013 – Mar 2019</code></h4><ul><li><p><span>Supervisor: Tetsunori Kobayashi</span></p></li><li><p><span>Research field: Computer vision</span></p></li></ul><h2 id='work'><span>Work</span></h2><h3 id='t2-inc-`tokyo-japan`'><span>T2 Inc. </span><code>Tokyo, Japan</code></h3><h4 id='software-engineer--tech-lead---perception-`feb-2024----aug-2025`'><span>Software Engineer / Tech Lead - Perception </span><code>Feb 2024 – Aug 2025</code></h4><ul><li><p><span>Led the development of robust multi-modal 3D object detectors using cameras, LiDARs, and radars for level-4 autonomous driving trucks as the Tech Lead of the Perception team.</span></p></li><li><p><span>Implemented various multi-modal 3D object detectors from scratch, such as BEVFusion and Cross-Modal Transformer, and demonstrated the effectiveness of utilizing cameras for rainy scenes where LiDAR point clouds are not reliable.</span></p></li><li><p><span>Developed a method to quantify epistemic uncertainty in a single forward pass based on Evidential Deep Learning and incorporated it into the team&#39;s object detector, making it possible to automatically detect out-of-distribution scenes during autonomous driving.</span></p></li><li><p><span>Developed a Quantization-Aware Training method that directly optimizes the dynamic range of each layer based on the task loss, enabling INT8 quantization while maintaining accuracy even for high-dynamic-range inputs such as point clouds.</span></p></li></ul><h3 id='sensetime-japan-ltd-`tokyo-japan`'><span>SenseTime Japan Ltd. </span><code>Tokyo, Japan</code></h3><h4 id='researcher--senior-researcher-`may-2019----jan-2024`'><span>Researcher / Senior Researcher </span><code>May 2019 – Jan 2024</code></h4><ul><li><p><span>Developed robust perception models for autonomous driving (AD) and advanced driver-assistance systems (ADAS) in collaboration with a major automobile manufacturer.</span></p></li><li><p><span>Developed a stereo depth estimator for robotic lawnmowers by designing an image-to-image style transfer for stereo images and applying it to unsupervised domain adaptation from synthetic to real data, avoiding costly 3D data collection with LiDARs. Published at ICRA 2021.</span></p></li><li><p><span>Developed a gaze estimator for driver monitoring systems (DMS), combining a photometric data augmentation based on Perlin noise for illumination robustness with meta-learning-based semi-supervised learning to exploit a large amount of unlabeled data. Devised a novel pruning method that lets the gaze estimator run on edge devices within 10 milliseconds.</span></p></li><li><p><span>Independently built a PyTorch-based object detection framework from scratch for autonomous driving projects, covering various object detectors and training algorithms such as meta-learning, channel pruning, and quantization-aware training; the framework was used in various projects of the company. Integrated uncertainty quantification into object detection and designed uncertainty-based active learning for an effective annotation pipeline.</span></p></li><li><p><span>Devised a novel weakly supervised 3D object detection method to avoid the prohibitive cost of annotating 3D labels on LiDAR point clouds, decomposing the signed distance field (SDF) of each instance into a cuboid SDF and a novel </span><em><span>residual distance field</span></em><span> and integrating SDF-based volumetric rendering into auto-labeling. Achieved performance comparable to fully supervised methods; presented at CVPR 2024.</span></p></li></ul><h2 id='publications'><span>Publications</span></h2><ul><li><p><strong><span>Hiroki Sakuma</span></strong><span>, Masatoshi Okutomi. Stochastic Signed Distance Processes. </span><em><span>Transactions on Machine Learning Research (TMLR)</span></em><span>, 2026.</span></p></li><li><p><span>Zihua Liu</span><span>*</span><span>, </span><strong><span>Hiroki Sakuma</span><span>*</span></strong><span>, Masatoshi Okutomi. VSRD: Instance-Aware Volumetric Silhouette Rendering for Weakly Supervised 3D Object Detection. </span><em><span>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</span></em><span>, 2024. (</span><span>*</span><span> Equal contribution)</span></p></li><li><p><strong><span>Hiroki Sakuma</span></strong><span>, Yoshinori Konishi. Geometry-Aware Unsupervised Domain Adaptation for Stereo Matching. </span><em><span>2021 IEEE International Conference on Robotics and Automation (ICRA)</span></em><span>, 2021.</span></p></li><li><p><span>Yuhki Hatakeyama, </span><strong><span>Hiroki Sakuma</span></strong><span>, Yoshinori Konishi, Kohei Suenaga. Visualizing Color-wise Saliency of Black-Box Image Classification Models. </span><em><span>Proceedings of the Asian Conference on Computer Vision (ACCV)</span></em><span>, 2020.</span></p></li></ul><h2 id='awards-and-honors'><span>Awards and Honors</span></h2><ul><li><p><span>Gold Reviewer (International Conference on Machine Learning, 2026)</span></p></li><li><p><span>JST BOOST (Japan Science and Technology Agency, 2025) - Selected as a supported doctoral student of the Program for Development of Co-creative Experts towards Top-level AI Research (Science Tokyo BOOST), Grant Number JPMJBS2430.</span></p></li><li><p><span>Outstanding Award (SenseTime Group Inc., 2022) - Awarded for exceptional contributions to autonomous driving projects.</span></p></li><li><p><span>Excellent Paper Award (Meeting on Image Recognition and Understanding, 2020) - Awarded for the paper on unsupervised domain adaptation for stereo matching.</span></p></li></ul><h2 id='skills'><span>Skills</span></h2><p><strong><span>Technical:</span></strong><span> C/C++, Python, GLSL, PyTorch, TensorFlow</span>
+<strong><span>Languages:</span></strong><span> Japanese (native), English (intermediate)</span></p></div></div>
+</body>
 </html>
