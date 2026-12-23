@@ -1,0 +1,9 @@
+[submodule "themes/PaperMod"]
+	path = themes/PaperMod
+	url = https://github.com/adityatelange/hugo-PaperMod.git
+[submodule "cv/themes/readable-resume-hugo"]
+	path = cv/themes/readable-resume-hugo
+	url = https://github.com/supertj/readable-resume-hugo.git
+[submodule "static/blog/rendering-3d-fractals-by-sphere-tracing/src"]
+	path = static/blog/rendering-3d-fractals-by-sphere-tracing/src
+	url = https://github.com/skmhrk1209/3D-Fractal.git

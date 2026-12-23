@@ -1,0 +1,15 @@
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+{{- range $weight := slice 400 500 600 700 }}
+{{- range $style := slice "" "-italic" }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist@5.3.1/{{ $weight }}{{ $style }}.css" />
+{{- end }}
+{{- end }}
+{{- if .Param "math" }}
+{{ partialCached "math.html" . }}
+{{- end }}
+{{- range .Params.styles }}
+<link rel="stylesheet" href="{{ . }}" />
+{{- end }}
+{{- range .Params.scripts }}
+<script type="module" src="{{ . }}"></script>
+{{- end }}

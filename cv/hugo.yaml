@@ -1,0 +1,14 @@
+baseURL: https://hirokisakuma.com/cv/
+title: CV
+theme: readable-resume-hugo
+publishDir: ../public/cv
+
+disableKinds:
+    - taxonomy
+    - term
+    - section
+    - page
+    - rss
+
+params:
+    resume_paper: a4

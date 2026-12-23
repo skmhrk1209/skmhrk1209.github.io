@@ -1,0 +1,74 @@
+baseURL: https://hirokisakuma.com/
+title: Hiroki Sakuma
+theme: PaperMod
+
+disableKinds:
+    - taxonomy
+    - term
+
+params:
+    env: production
+    math: false
+    mainSections:
+        - blog
+
+    label:
+        text: Home
+
+    homeInfoParams:
+        Title: Hiroki Sakuma
+        Content: ""
+
+    socialIcons:
+        - name: github
+          url: https://github.com/skmhrk1209
+        - name: linkedin
+          url: https://www.linkedin.com/in/hiroki-sakuma-9a20a4255
+        - name: googlescholar
+          url: https://scholar.google.com/citations?user=pxwY9qIAAAAJ
+
+menu:
+    main:
+        - identifier: blog
+          name: Blog
+          url: /blog/
+          weight: 10
+        - identifier: publications
+          name: Publications
+          url: /publications/
+          weight: 20
+        - identifier: cv
+          name: CV
+          url: /cv/
+          weight: 30
+
+markup:
+    highlight:
+        noClasses: false
+    goldmark:
+        renderer:
+            unsafe: true
+        extensions:
+            passthrough:
+                enable: true
+                delimiters:
+                    block:
+                        - - $$
+                          - $$
+                    inline:
+                        - - $
+                          - $
+
+module:
+    mounts:
+        - source: static
+          target: static
+          files:
+              - "! blog/*/src/.*"
+              - "! blog/*/src/README.md"
+              - "! blog/*/src/index.html"
+              - "! blog/*/src/style.css"
+
+caches:
+    images:
+        dir: :cacheDir/images

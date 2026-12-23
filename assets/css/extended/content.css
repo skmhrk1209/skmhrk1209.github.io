@@ -1,0 +1,75 @@
+/*
+ * No length is picked here. Each one is a variable of PaperMod or a half of one, or follows from the layout: the whole
+ * or a half of a width, and the two columns of the gallery.
+ */
+
+/* ---------------- texts ---------------- */
+
+body {
+    font-family: "Geist", sans-serif;
+}
+
+/* NOTE: A citation is set like the text around it, after a space that does not break, and not as a superscript. */
+.md-content sup[id^="fnref"] {
+    font-size: inherit;
+    vertical-align: baseline;
+}
+
+/* NOTE: A citation takes the color that the browser gives a link, which is that of a link to an equation. */
+.md-content a.footnote-ref {
+    color: LinkText;
+    text-decoration: none;
+}
+
+.md-content a.footnote-ref::before {
+    content: "\00a0[";
+}
+
+.md-content a.footnote-ref::after {
+    content: "]";
+}
+
+.md-content a.footnote-backref {
+    text-decoration: none;
+}
+
+/* ---------------- mathematics ---------------- */
+
+.md-content .equation {
+    overflow-x: auto;
+}
+
+/* ---------------- figures ---------------- */
+
+.md-content .teaser {
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+}
+
+.md-content figure img {
+    width: 100%;
+}
+
+/* NOTE: The figures are drawn for a white page, so they keep a white ground in the dark theme. */
+.md-content figure img[src$=".svg"] {
+    background: white;
+}
+
+.md-content .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(var(--content-gap) / 2);
+    margin-bottom: var(--content-gap);
+}
+
+/* NOTE: In the gallery, a picture, its caption and the next picture are all one gap apart, in place of the margins of
+   the theme. */
+.md-content .gallery :is(figure, img) {
+    margin: 0;
+}
+
+.md-content .gallery figcaption {
+    margin: calc(var(--content-gap) / 2) 0 0;
+}
